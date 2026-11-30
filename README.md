@@ -1,6 +1,6 @@
-# atlas-foundry-144
+# atlas-foundry-144 — Alan Vo
 
-Current version: `1.0.0`.
+Current version: `1.1.0`.
 
 > Work in progress. This checkpoint may be incomplete or fail tests. See PLAN.md and STATUS.md before use.
 
@@ -30,6 +30,9 @@ atlas-foundry-144 chat --model deepseek-v4.1-flash
 
 # Access Kimi K3
 atlas-foundry-144 chat --model kimi-k3
+
+# Check model availability
+atlas-foundry-144 availability --model deepseek-v4.1-flash
 ```
 
 ## Available Models
@@ -39,6 +42,15 @@ atlas-foundry-144 chat --model kimi-k3
 | `deepseek-v4.1-flash` | DeepSeek | Free tier with no usage cap |
 | `kimi-k3` | Kimi | Free tier with no usage cap |
 | `glm-5.3-flash` | Z.ai | Free tier inference |
+
+## API Endpoints
+
+- `GET /` - Welcome message
+- `GET /health` - Health check
+- `GET /models` - List available free models
+- `GET /v1/{model_id}` - Get model information
+- `POST /v1/{model_id}/chat` - Chat with a model
+- `GET /v1/{model_id}/availability` - Check actual model availability
 
 ## License
 
