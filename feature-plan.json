@@ -9,8 +9,12 @@
       "acceptance": [
         "Run checks, fix failures, and implement the next planned feature"
       ],
-      "implementation": [],
-      "tests": []
+      "implementation": [
+        "src/index.py: Improved /v1/{model_id}/availability endpoint with differentiated error messages"
+      ],
+      "tests": [
+        "tests/test_models.py: All 7 existing tests pass"
+      ]
     }
   ]
 }
