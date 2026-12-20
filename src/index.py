@@ -62,15 +62,19 @@ async def chat_with_model(model_id: str):
 async def model_availability(model_id: str):
     """Check actual availability of a model by querying its provider endpoint."""
     if model_id not in MODEL_CONFIGS:
-        raise HTTPException(status_code=404, detail=f"Model {model_id} not found")
+        raise HTTPException(status_code=404, detail=f"Model {model_id} not configured. Available models: {', '.join(MODEL_CONFIGS.keys())}")
     
     config = MODEL_CONFIGS[model_id]
     try:
         async with httpx.AsyncClient(timeout=5.0) as client:
             resp = await client.get(config["check_url"])
             available = resp.status_code == 200
-    except Exception:
+    except Exception as e:
         available = False
+        raise HTTPException(
+            status_code=503,
+            detail=f"Model {model_id} unavailable: provider endpoint unreachable ({type(e).__name__})"
+        )
     
     return {
         "model": model_id,
