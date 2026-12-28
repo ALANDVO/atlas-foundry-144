@@ -69,6 +69,30 @@ async def model_availability(model_id: str):
         async with httpx.AsyncClient(timeout=5.0) as client:
             resp = await client.get(config["check_url"])
             available = resp.status_code == 200
+    except httpx.TimeoutException:
+        available = False
+        raise HTTPException(
+            status_code=503,
+            detail=f"Model {model_id} unavailable: provider endpoint timeout"
+        )
+    except httpx.ConnectError:
+        available = False
+        raise HTTPException(
+            status_code=503,
+            detail=f"Model {model_id} unavailable: provider endpoint connection refused"
+        )
+    except httpx.HTTPStatusError as e:
+        available = False
+        raise HTTPException(
+            status_code=503,
+            detail=f"Model {model_id} unavailable: provider returned HTTP {e.response.status_code}"
+        )
+    except httpx.RequestError:
+        available = False
+        raise HTTPException(
+            status_code=503,
+            detail=f"Model {model_id} unavailable: provider endpoint request failed"
+        )
     except Exception as e:
         available = False
         raise HTTPException(
